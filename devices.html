@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices | Project Relish</title>
+<meta name="description" content="Phones Project Relish supports, and how a new one is added.">
+<meta name="theme-color" content="#0f1210">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9fd356"/><path d="M9 23V9h7.5a4.5 4.5 0 0 1 1.2 8.8L22 23h-3.6l-3.8-5H12.3v5zm3.3-8h4a1.5 1.5 0 0 0 0-3h-4z" fill="#0f1a06"/></svg>Project Relish</a>
+<nav class="links"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="build.html">Build</a><a href="devices.html" class="on">Devices</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
+</div></header>
+<main>
+<h1>Devices</h1>
+<div class="table-wrap"><table>
+<tr><th>Phone</th><th>Codename</th><th>Chip</th><th>macOS 27.2</th><th>iOS 27.2</th></tr>
+<tr><td>OnePlus 7T Pro 5G McLaren</td><td><code>hotdogg</code></td><td>Snapdragon 855+</td><td class="ok">Boots to the desktop</td><td class="ok">Boots</td></tr>
+<tr><td>OnePlus 7 Pro</td><td><code>guacamole</code></td><td>Snapdragon 855</td><td class="part">Moving over</td><td class="part">Moving over</td></tr>
+</table></div>
+
+<h2>Adding a phone</h2>
+<p><strong>Same chip (Snapdragon 855 / SM8150):</strong> a device repo with the phone's manifest, device-tree data,
+boot arguments and kext lists; no kernel changes. <strong>A new chip:</strong> also the chip's support in a kernel repo of
+its own (<code>relish-xnu-&lt;soc&gt;</code>), its drivers, and GPU support.</p>
+<p>The phones that have a chance share a few things: a Qualcomm Snapdragon with UFS storage, an unlockable bootloader, and
+enough RAM (8 GB or more for macOS).</p>
+</main>
+<footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.
+iOS, macOS, Mac and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. No Apple software is
+distributed here. Source: <a href="https://github.com/project-relish">github.com/project-relish</a>.</footer>
+</body>
+</html>

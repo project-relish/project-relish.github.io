@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Relish</title>
+<meta name="description" content="macOS 27 and iOS 27 on Snapdragon 855 phones, booted with a native XNU kernel port. Bring your own device.">
+<meta name="theme-color" content="#0f1210">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9fd356"/><path d="M9 23V9h7.5a4.5 4.5 0 0 1 1.2 8.8L22 23h-3.6l-3.8-5H12.3v5zm3.3-8h4a1.5 1.5 0 0 0 0-3h-4z" fill="#0f1a06"/></svg>Project Relish</a>
+<nav class="links"><a href="index.html" class="on">Home</a><a href="how-it-works.html">How it works</a><a href="build.html">Build</a><a href="devices.html">Devices</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
+</div></header>
+<main>
+<span class="tag">macOS 27.2 · iOS 27.2 · Snapdragon 855</span>
+<h1>macOS and iOS on Android phones.<br>Bring your own device.</h1>
+<p class="lead">Project Relish boots Apple's own macOS and iOS on OnePlus phones with a Snapdragon 855, on a native port of
+Apple's open-source XNU kernel. No emulator, no Android underneath: one boot image holds both systems and a boot menu
+lets you pick, with Android one tap away.</p>
+<div class="cta"><a class="btn primary" href="build.html">Build it</a><a class="btn" href="how-it-works.html">How it works</a><a class="btn" href="https://github.com/project-relish/ProjectRelish">Source</a></div>
+<div class="note"><p><strong>A hobby research project, not a daily driver.</strong> Installing it needs an unlocked
+bootloader and space on the phone's user data partition, and parts of both systems do not work yet. Apple's software is
+not included: you download it from Apple yourself and build on your own Mac.</p></div>
+
+<h2>Where it is</h2>
+<div class="table-wrap"><table class="status">
+<tr><th>macOS 27.2 on the OnePlus 7T Pro 5G McLaren</th><th></th></tr>
+<tr><td>Desktop, Finder, apps, keychain</td><td class="ok">Works</td></tr>
+<tr><td>Touchscreen as a trackpad (five fingers switch to touchscreen)</td><td class="ok">Works</td></tr>
+<tr><td>USB-C dock: external display, keyboard, mouse; phone screen off while docked</td><td class="ok">Works</td></tr>
+<tr><td>Wi-Fi, speaker</td><td class="ok">Works</td></tr>
+<tr><td>Metal (Adreno 640)</td><td class="part">Partly</td></tr>
+<tr><td>Bluetooth, cellular data, rotation, sleep</td><td class="no">Not yet</td></tr>
+</table></div>
+<p>iOS 27.2 boots to the lock screen on the same phone. The full list is in
+<a href="https://github.com/project-relish/ProjectRelish/blob/main/STATUS.md">STATUS.md</a>.</p>
+
+<h2>Read next</h2>
+<div class="grid">
+<a class="card" href="how-it-works.html"><h3>How it works</h3><p>The boot shim, the kernel port, compressed payloads and the boot menu.</p></a>
+<a class="card" href="build.html"><h3>Build</h3><p>What you need, <code>local.conf</code>, and one <code>build.sh</code> command.</p></a>
+<a class="card" href="devices.html"><h3>Devices</h3><p>Supported phones, and how a new one is added.</p></a>
+<a class="card" href="legal.html"><h3>Credits &amp; legal</h3><p>Whose work this builds on, and the lines the project does not cross.</p></a>
+</div>
+</main>
+<footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.
+iOS, macOS, Mac and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. No Apple software is
+distributed here. Source: <a href="https://github.com/project-relish">github.com/project-relish</a>.</footer>
+</body>
+</html>

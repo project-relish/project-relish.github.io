@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Project Relish</title>
+<meta name="description" content="How Project Relish boots Apple XNU, macOS and iOS on a Snapdragon 855 phone.">
+<meta name="theme-color" content="#0f1210">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9fd356"/><path d="M9 23V9h7.5a4.5 4.5 0 0 1 1.2 8.8L22 23h-3.6l-3.8-5H12.3v5zm3.3-8h4a1.5 1.5 0 0 0 0-3h-4z" fill="#0f1a06"/></svg>Project Relish</a>
+<nav class="links"><a href="index.html">Home</a><a href="how-it-works.html" class="on">How it works</a><a href="build.html">Build</a><a href="devices.html">Devices</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
+</div></header>
+<main>
+<h1>How it works</h1>
+<p class="lead">The phone's own bootloader starts a small program of ours instead of Android's kernel. That program shows a
+boot menu and starts Apple's kernel, rebuilt from Apple's open-source code with drivers for the phone's hardware.</p>
+
+<h2>1. The boot shim</h2>
+<p>The Android boot loader (ABL) loads whatever sits in the boot partition as if it were Linux. Relish puts its boot
+shim there (<a href="https://github.com/project-relish/relish-shim">relish-shim</a>): a few thousand lines of C that run with
+the MMU off, show the boot menu (volume keys or touch), remember your choice and your boot options, and then act as
+iBoot: copy the chosen kernel into place, build the boot arguments and jump to it. Choosing Android restarts into the
+phone's own Android.</p>
+
+<h2>2. One image, every OS</h2>
+<p>Each OS is a <em>payload</em>: a prelinked kernel, an Apple Device Tree describing the phone, and boot arguments.
+Payloads are compressed with DEFLATE and tagged with their OS, so iOS and macOS together take 19 MiB of the 46 MiB the
+bootloader allows. The shim inflates the one you pick at the top of its RAM window, with caches on: the kernel is on
+screen about three seconds after the menu.</p>
+
+<h2>3. The kernel</h2>
+<p><a href="https://github.com/project-relish/relish-xnu-sm8150">relish-xnu-sm8150</a> is Apple's xnu-12377 with the port on
+top. One source tree builds both kernels, iOS and macOS. The port adds what an iPhone or Mac would get from its own
+chips: drivers for the Snapdragon 855's display engine, GPU, UFS storage, USB, PMIC, battery, touch, keys and haptics,
+and stand-ins for Apple security pieces that have no hardware here (the Secure Enclave, Image4, the trust cache).
+Apple's own kexts for APFS and USB are taken from Apple's Kernel Debug Kit and linked in at build time.</p>
+
+<h2>4. The systems</h2>
+<p>macOS and iOS run from image files on the phone's user data partition, so Android stays installed. A few daemons of
+our own (<a href="https://github.com/project-relish/relish-userland">relish-userland</a>) fill gaps: Wi-Fi through the
+phone's Qualcomm firmware, the display and dock, and the GPU bridge that turns Metal into work the Adreno GPU understands.</p>
+
+<h2>5. Boot options</h2>
+<p>The menu's <strong>Options</strong> screen switches settings for the next boot without rebuilding: verbose boot, no
+Metal (iOS), Wi-Fi mode, no dock, fake battery, four CPUs. They live in <code>boot-options.conf</code> and are applied to
+the chosen system's boot arguments.</p>
+</main>
+<footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.
+iOS, macOS, Mac and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. No Apple software is
+distributed here. Source: <a href="https://github.com/project-relish">github.com/project-relish</a>.</footer>
+</body>
+</html>

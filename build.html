@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build | Project Relish</title>
+<meta name="description" content="Build a Project Relish boot image with build.sh.">
+<meta name="theme-color" content="#0f1210">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9fd356"/><path d="M9 23V9h7.5a4.5 4.5 0 0 1 1.2 8.8L22 23h-3.6l-3.8-5H12.3v5zm3.3-8h4a1.5 1.5 0 0 0 0-3h-4z" fill="#0f1a06"/></svg>Project Relish</a>
+<nav class="links"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="build.html" class="on">Build</a><a href="devices.html">Devices</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
+</div></header>
+<main>
+<h1>Build</h1>
+<p class="lead">Everything builds on a Mac. Relish ships only its own code: the Apple pieces (the macOS and iOS software,
+the Kernel Debug Kit) come from Apple under your own account, and the phone-specific pieces come from your phone.</p>
+
+<h2>You need</h2>
+<ul>
+<li>A supported phone with an unlocked bootloader (<a href="devices.html">Devices</a>)</li>
+<li>A Mac with Xcode, Python 3 and the GitHub CLI</li>
+<li>Apple's Kernel Debug Kit for macOS 27.2 (26B123), from developer.apple.com</li>
+<li>Your phone's stock boot image and firmware files, pulled from the phone</li>
+</ul>
+
+<h2>Steps</h2>
+<ol class="steps">
+<li>Clone the repos next to each other:
+<pre><code>for r in ProjectRelish relish-xnu-sm8150 relish-shim relish-userland relish-device-hotdogg; do
+  git clone -b testing https://github.com/project-relish/$r
+done</code></pre></li>
+<li>In <code>ProjectRelish</code>, copy <code>local.conf.example</code> to <code>local.conf</code> and point it at your own
+files: the KDK, your stock boot image, the phone's firmware, the root files' maps.</li>
+<li>Build one boot image with the systems you want:
+<pre><code>./build.sh -device hotdogg -os macOS,iOS,Android -bootonly</code></pre></li>
+<li>Flash it to slot b and reboot:
+<pre><code>fastboot flash boot_b ../out/hotdogg-boot_b-ios-macos-android-&lt;name&gt;.img
+fastboot reboot</code></pre></li>
+</ol>
+<p>Options: <code>-nokernel</code> reuses the last kernels (for boot-argument, device-tree or shim changes),
+<code>-console</code> boots macOS verbose, <code>-name vN</code> names the image.</p>
+<div class="note"><p>Building the macOS and iOS root images is still done by the older scripts under
+<code>scripts/</code>; <code>build.sh</code> takes over that part next.</p></div>
+</main>
+<footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.
+iOS, macOS, Mac and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. No Apple software is
+distributed here. Source: <a href="https://github.com/project-relish">github.com/project-relish</a>.</footer>
+</body>
+</html>
