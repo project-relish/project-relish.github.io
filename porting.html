@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port it to your phone | Project Relish</title>
+<meta name="description" content="How to port Project Relish to a new phone.">
+<meta name="theme-color" content="#0f1210">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9fd356"/><path d="M9 23V9h7.5a4.5 4.5 0 0 1 1.2 8.8L22 23h-3.6l-3.8-5H12.3v5zm3.3-8h4a1.5 1.5 0 0 0 0-3h-4z" fill="#0f1a06"/></svg>Project Relish</a>
+<nav class="links"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="build.html">Build</a><a href="devices.html">Devices</a><a href="porting.html" class="on">Porting</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
+</div></header>
+<main>
+<h1>Port it to your phone</h1>
+<p class="lead">A quick map of what a new phone needs. A phone with the same chip as the supported ones (Snapdragon 855 /
+SM8150) is mostly data; a new chip is real kernel work. Expect weeks either way, and keep a way back to Android
+(fastboot and a backup of every partition) before you start.</p>
+
+<div class="note"><p><strong>Will it work at all?</strong> The phones with a chance have a Qualcomm Snapdragon with UFS
+storage, a bootloader you can unlock, fastboot, and 8 GB of RAM or more for macOS (6 GB can run iOS). MediaTek and
+Exynos phones are out of reach for now.</p></div>
+
+<h2>Before you touch code</h2>
+<ol class="steps">
+<li><strong>Back up everything</strong> over fastboot or from a root shell in Android: every partition, especially
+<code>persist</code>, <code>modemst1/2</code> and <code>fsg</code> (calibration and IMEI) and your stock <code>boot</code>.</li>
+<li><strong>Collect the facts</strong> from the phone's running Android: the live device tree
+(<code>/sys/firmware/fdt</code>), the board id and model string, the display panel and its resolution, the touch IC and
+its I²C bus, the PMIC, RAM size, and the firmware in <code>/vendor/firmware</code> (GPU, Wi-Fi, haptics).</li>
+<li><strong>Read the kernel source</strong> your phone's vendor published (OnePlus, Xiaomi, ...) next to its device tree:
+it tells you which blocks are where. Use it as a reference only: no Linux code goes into the XNU tree (its licence
+cannot be combined with Apple's).</li>
+</ol>
+
+<h2>Same chip (SM8150): a device, not a kernel</h2>
+<ol class="steps">
+<li><strong>Device repo.</strong> Copy <code>relish-device-hotdogg</code> to <code>relish-device-&lt;codename&gt;</code>:
+boot arguments for each OS, kext lists and checked kext patches.</li>
+<li><strong>Manifest.</strong> Add <code>manifests/&lt;codename&gt;.conf</code> in ProjectRelish: name, chip, RAM,
+the device tree flags, the shim board, menu titles.</li>
+<li><strong>Boot shim board.</strong> In <code>relish-shim/shim/board.h</code>: the board id and model string the shim
+checks (so an image never boots on the wrong phone), the screen size and the reboot method. Keys, touch and the
+framebuffer address come next if they differ.</li>
+<li><strong>Device tree.</strong> In <code>relish-shim/tools/mkadt.py</code>: a flag for the phone with its RAM layout,
+panel, battery and anything that differs from the 7 Pro.</li>
+<li><strong>First boot.</strong> <code>./build.sh -device &lt;codename&gt; -os iOS -bootonly</code> with the
+<strong>Verbose boot</strong> option on, and watch where the text stops.</li>
+</ol>
+
+<h2>The order things come up in</h2>
+<div class="table-wrap"><table class="status">
+<tr><th>Stage</th><th>You see</th></tr>
+<tr><td>1. Shim and boot menu</td><td>The menu on screen; keys move the selection</td></tr>
+<tr><td>2. Kernel start</td><td>Verbose text: the kernel found its memory and the screen</td></tr>
+<tr><td>3. Storage</td><td>UFS found, the root file mounts (APFS)</td></tr>
+<tr><td>4. User space</td><td>launchd starts, then the lock screen or the desktop</td></tr>
+<tr><td>5. Input</td><td>Touch and buttons</td></tr>
+<tr><td>6. The rest</td><td>USB, Wi-Fi, battery, GPU, audio, one at a time</td></tr>
+</table></div>
+
+<h2>A new chip</h2>
+<p>A new Snapdragon needs its own kernel repo, <code>relish-xnu-&lt;soc&gt;</code>, with the chip's memory map, interrupt
+controller, timers, CPU clusters and power, UFS, display engine and USB, then the GPU. Start from relish-xnu-sm8150: the
+drivers are written per block, so neighbouring generations share a lot.</p>
+
+<h2>Getting your port into Relish</h2>
+<ol class="steps">
+<li><strong>Say hello early.</strong> Open an issue on
+<a href="https://github.com/project-relish/ProjectRelish/issues">ProjectRelish</a> with your phone's codename, so work is
+not done twice.</li>
+<li><strong>Work in your own repos.</strong> Your <code>relish-device-&lt;codename&gt;</code> lives in your own GitHub
+account to start with; fork relish-shim (board) and ProjectRelish (manifest) for the shared parts.</li>
+<li><strong>Open pull requests</strong> to the <code>testing</code> branch of each shared repo: the board in relish-shim,
+the device-tree flag in relish-shim's <code>mkadt.py</code>, the manifest in ProjectRelish. Changes to shared code must
+keep the other phones working: say what you tested.</li>
+<li><strong>Show it booting.</strong> A photo or log of the menu and the first OS that comes up.</li>
+<li><strong>Your device repo moves into the project.</strong> Once it boots, you transfer it to the project-relish
+organisation (GitHub keeps redirects from the old address) and stay its maintainer with write access to it; it gets a
+row in Devices and a column in STATUS.md.</li>
+</ol>
+<p>The details are in <a href="https://github.com/project-relish/ProjectRelish/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</main>
+<footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.
+iOS, macOS, Mac and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC. No Apple software is
+distributed here. Source: <a href="https://github.com/project-relish">github.com/project-relish</a>.</footer>
+</body>
+</html>
