@@ -25,30 +25,118 @@ lets you pick, with Android one tap away.</p>
 bootloader and space on the phone's user data partition, and parts of both systems do not work yet. Apple's software is
 not included: you download it from Apple yourself and build on your own Mac.</p></div>
 
-<h2>Where it is</h2>
-<div class="table-wrap"><table class="status">
-<tr><th>macOS 27.2 on the OnePlus 7T Pro 5G McLaren</th><th></th></tr>
-<tr><td>Desktop, Finder, apps, keychain</td><td class="ok">Works</td></tr>
-<tr><td>Touchscreen as a trackpad (five fingers switch to touchscreen)</td><td class="ok">Works</td></tr>
-<tr><td>USB-C dock: external display, keyboard, mouse; phone screen off while docked</td><td class="ok">Works</td></tr>
-<tr><td>Wi-Fi, speaker</td><td class="ok">Works</td></tr>
-<tr><td>Metal (Adreno 640)</td><td class="part">Partly</td></tr>
-<tr><td>Bluetooth, cellular data, rotation, sleep</td><td class="no">Not yet</td></tr>
-</table></div>
-<div class="table-wrap"><table class="status">
-<tr><th>iOS 27.2 on the same phone</th><th></th></tr>
-<tr><td>Lock screen, home screen, widgets, apps</td><td class="ok">Works</td></tr>
-<tr><td>Metal on the project's own Adreno 640 driver, 90 Hz display</td><td class="ok">Works</td></tr>
-<tr><td>Wi-Fi, Bluetooth, speaker, haptics, charging</td><td class="ok">Works</td></tr>
-<tr><td>Hardware video, H.264 and HEVC up to 1440p</td><td class="ok">Works</td></tr>
-<tr><td>Rotation, compass, level, raise to wake, tap to wake</td><td class="ok">Works</td></tr>
-<tr><td>Smoothness: some stutter, Control Center is slow</td><td class="part">Partly</td></tr>
-<tr><td>Cameras</td><td class="part">Not tested</td></tr>
-<tr><td>Cellular, system sleep</td><td class="no">Not yet</td></tr>
-</table></div>
-<p>As of December 24, 2026. The full list is on
-<a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/hotdogg/STATUS.md">this phone's status page</a>; the other phones are under
-<a href="devices.html">Devices</a>.</p>
+<h2 id="status">Where it is</h2>
+<p>Open a phone to see what works on it, in macOS and in iOS.</p>
+<details class="dev">
+<summary><span class="dev-name">OnePlus 7T Pro 5G McLaren<small>Snapdragon 855+ · 12 GB</small></span><span class="pill ok">macOS and iOS</span></summary>
+<div class="dev-body">
+<div class="os-tabs">
+<input type="radio" name="os-hotdogg" id="hotdogg-mac" class="t-mac" checked><label for="hotdogg-mac">macOS 27.2</label>
+<input type="radio" name="os-hotdogg" id="hotdogg-ios" class="t-ios"><label for="hotdogg-ios">iOS 27.2</label>
+<section class="os-panel p-mac" aria-label="macOS 27.2">
+<p class="ok"><strong>Boots to the desktop</strong></p>
+<h4 class="ok">Works</h4>
+<ul>
+<li>Desktop, Finder, apps, keychain</li>
+<li>Touchscreen as a trackpad (five fingers switch to touchscreen)</li>
+<li>USB-C dock: external display, keyboard, mouse; phone screen off while docked</li>
+<li>Speaker</li>
+</ul>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Wi-Fi: works, but once did not come up after a restart</li>
+<li>Metal (Adreno 640): some apps can crash the window system</li>
+<li>Text to speech: works, but the extra voices crash</li>
+</ul>
+<h4 class="no">Not working yet</h4>
+<ul>
+<li>Bluetooth</li>
+<li>Sound over USB-C display</li>
+<li>Rotation</li>
+<li>Cellular data</li>
+<li>Sleep</li>
+</ul>
+</section>
+<section class="os-panel p-ios" aria-label="iOS 27.2">
+<p class="ok"><strong>Works, with some gaps</strong></p>
+<h4 class="ok">Works</h4>
+<ul>
+<li>Lock screen, home screen, widgets, apps</li>
+<li>Touch, 90 Hz display, rotation</li>
+<li>Metal on the project's own Adreno 640 driver</li>
+<li>Wi-Fi, Bluetooth</li>
+<li>Speaker, haptics, mute switch</li>
+<li>Hardware video, H.264 and HEVC up to 1440p</li>
+<li>Compass, level, raise to wake, tap to wake</li>
+<li>Charging, Battery Health</li>
+</ul>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Smoothness: some stutter; Control Center is slow</li>
+<li>Liquid Glass flickers now and then</li>
+<li>Cameras, microphone, tilt controls in games: not tested</li>
+</ul>
+<h4 class="no">Not working yet</h4>
+<ul>
+<li>Cellular</li>
+<li>Sleep: the screen turns off, the phone does not suspend</li>
+</ul>
+</section>
+</div>
+<p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/hotdogg/STATUS.md">Full status for this phone</a></p>
+</div>
+</details>
+<details class="dev">
+<summary><span class="dev-name">OnePlus 7 Pro<small>Snapdragon 855 · 8 GB</small></span><span class="pill ok">macOS and iOS</span></summary>
+<div class="dev-body">
+<div class="os-tabs">
+<input type="radio" name="os-guacamole" id="guacamole-mac" class="t-mac" checked><label for="guacamole-mac">macOS 27.2</label>
+<input type="radio" name="os-guacamole" id="guacamole-ios" class="t-ios"><label for="guacamole-ios">iOS 27.2</label>
+<section class="os-panel p-mac" aria-label="macOS 27.2">
+<p class="part"><strong>Works on the older port, new build being tested</strong></p>
+<p>macOS works on this phone with the older port. Project Relish's own build now includes it, and is being tested.</p>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Everything on Project Relish's own build: being tested</li>
+</ul>
+</section>
+<section class="os-panel p-ios" aria-label="iOS 27.2">
+<p class="ok"><strong>Boots to the home screen</strong></p>
+<p>Starts with Project Relish's own kernel since December 24, 2026. The list is from the older port; what the 7T Pro has gained since is being tested here now.</p>
+<h4 class="ok">Works</h4>
+<ul>
+<li>Lock screen, home screen</li>
+<li>Touch, brightness, Night Shift</li>
+<li>Wi-Fi, Bluetooth</li>
+<li>Speaker, haptics</li>
+<li>Location</li>
+</ul>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Metal: about 30 to 40 fps while scrolling, on the older driver</li>
+<li>Cameras: main and front take photos; the preview is not smooth</li>
+<li>Video: plays in Safari and from files</li>
+<li>Being tested: the new GPU driver, hardware video, sensors, raise and tap to wake</li>
+</ul>
+<h4 class="no">Not working yet</h4>
+<ul>
+<li>Cellular</li>
+<li>NFC</li>
+<li>Sleep: the screen turns off, the phone does not suspend</li>
+</ul>
+</section>
+</div>
+<p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/guacamole/STATUS.md">Full status for this phone</a></p>
+</div>
+</details>
+<details class="dev">
+<summary><span class="dev-name">OnePlus 7T Pro<small>Snapdragon 855+ · 8 or 12 GB</small></span><span class="pill no">Looking for a tester</span></summary>
+<div class="dev-body">
+<p>Nobody in the project has this phone, so neither macOS nor iOS has been tested. Please do not flash anything on it yet.</p>
+<p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/hotdog/STATUS.md">Full status for this phone</a></p>
+</div>
+</details>
+<p>As of December 24, 2026. Chips and codenames are under <a href="devices.html">Devices</a>.</p>
 
 <h2>Read next</h2>
 <div class="grid">
