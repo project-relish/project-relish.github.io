@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works | Project Relish</title>
-<meta name="description" content="How Project Relish boots Apple XNU, macOS and iOS on a Snapdragon 855 phone.">
+<meta name="description" content="How Project Relish boots Apple XNU, iOS and macOS on a Snapdragon 855 phone.">
 <meta name="theme-color" content="#0f1210">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261224">
@@ -40,7 +40,7 @@ and stand-ins for Apple security pieces that have no hardware here (the Secure E
 Apple's own kexts for APFS and USB are taken from Apple's Kernel Debug Kit and linked in at build time.</p>
 
 <h2>4. The systems</h2>
-<p>macOS and iOS run from image files on the phone's user data partition, so Android stays installed. A few daemons of
+<p>iOS and macOS run from image files on the phone's user data partition, so Android stays installed. A few daemons of
 our own (<a href="https://github.com/project-relish/relish-userland">relish-userland</a>) fill gaps: Wi-Fi through the
 phone's Qualcomm firmware, the display and dock, and the GPU bridge that turns Metal into work the Adreno GPU understands.</p>
 

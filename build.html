@@ -16,12 +16,12 @@
 </div></header>
 <main>
 <h1>Build</h1>
-<p class="lead">Everything builds on a Mac. Relish ships only its own code: the Apple pieces (the macOS and iOS software,
+<p class="lead">Everything builds on a Mac. Relish ships only its own code: the Apple pieces (the iOS and macOS software,
 the Kernel Debug Kit) come from Apple under your own account, and the phone-specific pieces come from your phone.</p>
 
 <h2>You need</h2>
 <ul>
-<li>A supported phone with an unlocked bootloader (<a href="devices.html">Devices</a><a href="porting.html">Porting</a>)</li>
+<li>A supported phone with an unlocked bootloader (<a href="devices.html">Devices</a>, <a href="porting.html">Porting</a>)</li>
 <li>A Mac with Xcode, Python 3 and the GitHub CLI</li>
 <li>Apple's Kernel Debug Kit for macOS 27.2 (26B123), from developer.apple.com</li>
 <li>Your phone's stock boot image and firmware files, pulled from the phone</li>
@@ -36,14 +36,14 @@ done</code></pre></li>
 <li>In <code>ProjectRelish</code>, copy <code>local.conf.example</code> to <code>local.conf</code> and point it at your own
 files: the KDK, your stock boot image, the phone's firmware, the root files' maps.</li>
 <li>Build one boot image with the systems you want:
-<pre><code>./build.sh -device hotdogg -os macOS,iOS,Android -bootonly</code></pre></li>
+<pre><code>./build.sh -device hotdogg -os iOS,macOS,Android -bootonly</code></pre></li>
 <li>Flash it to slot b and reboot:
 <pre><code>fastboot flash boot_b ../out/hotdogg-boot_b-ios-macos-android-&lt;name&gt;.img
 fastboot reboot</code></pre></li>
 </ol>
 <p>Options: <code>-nokernel</code> reuses the last kernels (for boot-argument, device-tree or shim changes),
 <code>-console</code> boots macOS verbose, <code>-name vN</code> names the image.</p>
-<div class="note"><p>Building the macOS and iOS root images is still done by the older scripts under
+<div class="note"><p>Building the iOS and macOS root images is still done by the older scripts under
 <code>scripts/</code>; <code>build.sh</code> takes over that part next.</p></div>
 </main>
 <footer>Project Relish is an unofficial hobby project, not affiliated with or endorsed by Apple, Google, OnePlus or Qualcomm.

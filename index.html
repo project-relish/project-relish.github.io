@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Relish</title>
-<meta name="description" content="macOS 27 and iOS 27 on Snapdragon 855 phones, booted with a native XNU kernel port. Bring your own device.">
+<meta name="description" content="iOS 27 and macOS 27 on Snapdragon 855 phones, booted with a native XNU kernel port. Bring your own device.">
 <meta name="theme-color" content="#0f1210">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261224">
@@ -15,8 +15,8 @@
 <nav class="links"><a href="index.html" class="on">Home</a><a href="how-it-works.html">How it works</a><a href="build.html">Build</a><a href="devices.html">Devices</a><a href="porting.html">Porting</a><a href="legal.html">Credits & legal</a><a href="https://github.com/project-relish">GitHub</a></nav>
 </div></header>
 <main>
-<h1>macOS and iOS on Android phones.<br>Bring your own device.</h1>
-<p class="lead">Project Relish boots Apple's own macOS and iOS on OnePlus phones with a Snapdragon 855, on a native port of
+<h1>iOS and macOS on Android phones.<br>Bring your own device.</h1>
+<p class="lead">Project Relish boots Apple's own iOS and macOS on OnePlus phones with a Snapdragon 855, on a native port of
 Apple's open-source XNU kernel. No emulator, no Android underneath: one boot image holds both systems and a boot menu
 lets you pick, with Android one tap away.</p>
 <div class="cta"><a class="btn primary" href="build.html">Build it</a><a class="btn" href="how-it-works.html">How it works</a><a class="btn" href="https://github.com/project-relish/ProjectRelish">Source</a></div>
@@ -25,37 +25,13 @@ bootloader and space on the phone's user data partition, and parts of both syste
 not included: you download it from Apple yourself and build on your own Mac.</p></div>
 
 <h2 id="status">Where it is</h2>
-<p>Open a phone to see what works on it, in macOS and in iOS.</p>
+<p>Open a phone to see what works on it, in iOS and in macOS.</p>
 <details class="dev">
-<summary><span class="dev-name">OnePlus 7T Pro 5G McLaren<small>Snapdragon 855+ · 12 GB</small></span><span class="pill ok">macOS and iOS</span></summary>
+<summary><span class="dev-name">OnePlus 7T Pro 5G McLaren<small>Snapdragon 855+ · 12 GB</small></span><span class="pill ok">iOS and macOS</span></summary>
 <div class="dev-body">
 <div class="os-tabs">
-<input type="radio" name="os-hotdogg" id="hotdogg-mac" class="t-mac" checked><label for="hotdogg-mac">macOS 27.2</label>
-<input type="radio" name="os-hotdogg" id="hotdogg-ios" class="t-ios"><label for="hotdogg-ios">iOS 27.2</label>
-<section class="os-panel p-mac" aria-label="macOS 27.2">
-<p class="ok"><strong>Boots to the desktop</strong></p>
-<h4 class="ok">Works</h4>
-<ul>
-<li>Desktop, Finder, apps, keychain</li>
-<li>Touchscreen as a trackpad (five fingers switch to touchscreen)</li>
-<li>USB-C dock: external display, keyboard, mouse; phone screen off while docked</li>
-<li>Speaker</li>
-</ul>
-<h4 class="part">Partly working or not tested</h4>
-<ul>
-<li>Wi-Fi: works, but once did not come up after a restart</li>
-<li>Metal (Adreno 640): some apps can crash the window system</li>
-<li>Text to speech: works, but the extra voices crash</li>
-</ul>
-<h4 class="no">Not working yet</h4>
-<ul>
-<li>Bluetooth</li>
-<li>Sound over USB-C display</li>
-<li>Rotation</li>
-<li>Cellular data</li>
-<li>Sleep</li>
-</ul>
-</section>
+<input type="radio" name="os-hotdogg" id="hotdogg-ios" class="t-ios" checked><label for="hotdogg-ios">iOS 27.2</label>
+<input type="radio" name="os-hotdogg" id="hotdogg-mac" class="t-mac"><label for="hotdogg-mac">macOS 27.2</label>
 <section class="os-panel p-ios" aria-label="iOS 27.2">
 <p class="ok"><strong>Works, with some gaps</strong></p>
 <h4 class="ok">Works</h4>
@@ -81,24 +57,40 @@ not included: you download it from Apple yourself and build on your own Mac.</p>
 <li>Sleep: the screen turns off, the phone does not suspend</li>
 </ul>
 </section>
+<section class="os-panel p-mac" aria-label="macOS 27.2">
+<p class="ok"><strong>Boots to the desktop</strong></p>
+<h4 class="ok">Works</h4>
+<ul>
+<li>Desktop, Finder, apps, keychain</li>
+<li>Touchscreen as a trackpad (five fingers switch to touchscreen)</li>
+<li>USB-C dock: external display, keyboard, mouse; phone screen off while docked</li>
+<li>Speaker</li>
+</ul>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Wi-Fi: works, but once did not come up after a restart</li>
+<li>Metal (Adreno 640): some apps can crash the window system</li>
+<li>Text to speech: works, but the extra voices crash</li>
+</ul>
+<h4 class="no">Not working yet</h4>
+<ul>
+<li>Bluetooth</li>
+<li>Sound over USB-C display</li>
+<li>Rotation</li>
+<li>Cellular data</li>
+<li>Sleep</li>
+</ul>
+</section>
 </div>
 <p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/hotdogg/STATUS.md">Full status for this phone</a></p>
 </div>
 </details>
 <details class="dev">
-<summary><span class="dev-name">OnePlus 7 Pro<small>Snapdragon 855 · 8 GB</small></span><span class="pill ok">macOS and iOS</span></summary>
+<summary><span class="dev-name">OnePlus 7 Pro<small>Snapdragon 855 · 8 GB</small></span><span class="pill ok">iOS and macOS</span></summary>
 <div class="dev-body">
 <div class="os-tabs">
-<input type="radio" name="os-guacamole" id="guacamole-mac" class="t-mac" checked><label for="guacamole-mac">macOS 27.2</label>
-<input type="radio" name="os-guacamole" id="guacamole-ios" class="t-ios"><label for="guacamole-ios">iOS 27.2</label>
-<section class="os-panel p-mac" aria-label="macOS 27.2">
-<p class="part"><strong>Works on the older port, new build being tested</strong></p>
-<p>macOS works on this phone with the older port. Project Relish's own build now includes it, and is being tested.</p>
-<h4 class="part">Partly working or not tested</h4>
-<ul>
-<li>Everything on Project Relish's own build: being tested</li>
-</ul>
-</section>
+<input type="radio" name="os-guacamole" id="guacamole-ios" class="t-ios" checked><label for="guacamole-ios">iOS 27.2</label>
+<input type="radio" name="os-guacamole" id="guacamole-mac" class="t-mac"><label for="guacamole-mac">macOS 27.2</label>
 <section class="os-panel p-ios" aria-label="iOS 27.2">
 <p class="ok"><strong>Boots to the home screen</strong></p>
 <p>Starts with Project Relish's own kernel since December 24, 2026. The list is from the older port; what the 7T Pro has gained since is being tested here now.</p>
@@ -124,6 +116,14 @@ not included: you download it from Apple yourself and build on your own Mac.</p>
 <li>Sleep: the screen turns off, the phone does not suspend</li>
 </ul>
 </section>
+<section class="os-panel p-mac" aria-label="macOS 27.2">
+<p class="part"><strong>Works on the older port, new build being tested</strong></p>
+<p>macOS works on this phone with the older port. Project Relish's own build now includes it, and is being tested.</p>
+<h4 class="part">Partly working or not tested</h4>
+<ul>
+<li>Everything on Project Relish's own build: being tested</li>
+</ul>
+</section>
 </div>
 <p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/guacamole/STATUS.md">Full status for this phone</a></p>
 </div>
@@ -131,7 +131,7 @@ not included: you download it from Apple yourself and build on your own Mac.</p>
 <details class="dev">
 <summary><span class="dev-name">OnePlus 7T Pro<small>Snapdragon 855+ · 8 or 12 GB</small></span><span class="pill no">Looking for a tester</span></summary>
 <div class="dev-body">
-<p>Nobody in the project has this phone, so neither macOS nor iOS has been tested. Please do not flash anything on it yet.</p>
+<p>Nobody in the project has this phone, so neither iOS nor macOS has been tested. Please do not flash anything on it yet.</p>
 <p><a href="https://github.com/project-relish/ProjectRelish/blob/main/devices/hotdog/STATUS.md">Full status for this phone</a></p>
 </div>
 </details>
